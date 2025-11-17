@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webui-service
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webui-service
+  template:
+    metadata:
+      labels:
+        app: webui-service
+      annotations:
+        instrumentation.opentelemetry.io/inject-java: "java-instrumentation"
+    spec:
+      containers:
+        - name: webui-service
+          image: your-registry/webui-service:0.0.1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "service.name=webui-service"

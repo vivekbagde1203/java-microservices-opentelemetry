@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logout-service
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logout-service
+  template:
+    metadata:
+      labels:
+        app: logout-service
+      annotations:
+        instrumentation.opentelemetry.io/inject-java: "java-instrumentation"
+    spec:
+      containers:
+        - name: logout-service
+          image: your-registry/logout-service:0.0.1
+          ports:
+            - containerPort: 8083
+          env:
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "service.name=logout-service"
